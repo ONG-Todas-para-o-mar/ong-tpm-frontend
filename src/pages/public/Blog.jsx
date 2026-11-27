@@ -12,6 +12,8 @@ import { imagemDe } from "../../data/fotos.js";
 import { dataBR } from "../../lib/format.js";
 import { secaoVisivel } from "../../lib/secoes.js";
 import { useNoticias } from "../../hooks/useQueries.js";
+import { IMPRENSA } from "../../data/imprensa.js";
+import ListaImprensa from "../../components/Imprensa.jsx";
 
 const COM_TRANSPARENCIA = secaoVisivel("transparencia");
 
@@ -34,24 +36,27 @@ export default function Blog() {
   const noticias = useMemo(() => data || [], [data]);
   const destaque = noticias.find((n) => n.destaque) || noticias[0];
   const restantes = noticias.filter((n) => n.id !== destaque?.id);
+  // Sem nenhuma publicação da equipe no painel, a aba mostra só a imprensa.
+  const semPublicacoes = !isLoading && !isError && !categoria && noticias.length === 0;
 
   return (
     <div data-screen-label="Public — Notícias" className="fade-up">
       <SEO
         title="Notícias"
-        description="Atualizações, relatórios e bastidores dos projetos da TPM."
+        description="Notícias da TPM – Todas Para o Mar e matérias publicadas na imprensa sobre a ONG e Nuala Costa."
       />
       <section style={{ padding: "64px 0 32px", borderBottom: "1px solid var(--line)" }}>
         <div className="wrap">
           <span className="eyebrow">{COM_TRANSPARENCIA ? "Notícias e transparência" : "Notícias"}</span>
           <h1 className="display" style={{ fontSize: "clamp(34px, 5vw, 72px)", margin: "18px 0 0" }}>
-            {COM_TRANSPARENCIA ? "Atualizações, relatórios e bastidores." : "Atualizações e bastidores."}
+            {COM_TRANSPARENCIA ? "Notícias, relatórios e a TPM na imprensa." : "Notícias e a TPM na imprensa."}
           </h1>
         </div>
       </section>
 
       <section style={{ padding: "32px 0 96px" }}>
         <div className="wrap">
+          {!semPublicacoes && (
           <div
             className="row gap-8"
             style={{
@@ -74,11 +79,12 @@ export default function Blog() {
               {noticias.length} {noticias.length === 1 ? "publicação" : "publicações"}
             </span>
           </div>
+          )}
 
           {isLoading && <LoadingState label="Carregando notícias…" />}
           {isError && <ErrorState onRetry={refetch} />}
 
-          {!isLoading && !isError && noticias.length === 0 && (
+          {!isLoading && !isError && noticias.length === 0 && !semPublicacoes && (
             <EmptyState
               title="Nenhuma publicação nesta categoria"
               description="Assim que a equipe publicar novidades, elas aparecem aqui."
@@ -165,6 +171,20 @@ export default function Blog() {
                   </p>
                 </article>
               ))}
+            </div>
+          )}
+
+          {!categoria && IMPRENSA.length > 0 && (
+            <div style={{ marginTop: semPublicacoes ? 8 : 72 }}>
+              <span className="eyebrow">Na imprensa</span>
+              <h2 className="display" style={{ fontSize: "clamp(24px, 2.6vw, 36px)", margin: "10px 0 8px" }}>
+                O que saiu sobre a TPM e Nuala Costa
+              </h2>
+              <p style={{ color: "var(--ink-3)", fontSize: 14, margin: "0 0 24px", maxWidth: 620, lineHeight: 1.55 }}>
+                Matérias de outros veículos, da mais recente para a mais antiga. Cada link abre a
+                publicação original.
+              </p>
+              <ListaImprensa itens={IMPRENSA} />
             </div>
           )}
         </div>

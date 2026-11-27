@@ -1,5 +1,6 @@
-// Matérias em texto sobre a TPM publicadas por veículos de imprensa. Os vídeos
-// ficam no painel (Mídia); aqui entram só links conferidos, do mais novo ao mais antigo.
+// Matérias sobre a TPM publicadas por outros veículos. Os vídeos ficam no painel
+// (Mídia); aqui entram só links conferidos, do mais novo ao mais antigo. Aparecem
+// nas abas Notícias e TPM na Mídia.
 export const IMPRENSA = [
   {
     veiculo: "Brasil de Fato",
@@ -8,6 +9,30 @@ export const IMPRENSA = [
     resumo:
       "Nuala Costa leva a experiência da TPM à consulta regional da ONU sobre racismo no esporte, na Cidade do México.",
     url: "https://www.brasildefato.com.br/2025/06/01/o-surfe-e-racista-xenofobo-e-lgbtfobico-denuncia-surfista-de-pernambuco-em-evento-da-onu/",
+  },
+  {
+    veiculo: "Folha de Pernambuco",
+    titulo: "ONG em Ipojuca promove festa do Dia das Crianças gratuita neste domingo (20); coletivo pede doações",
+    data: "2024-10-17",
+    resumo:
+      "A festa do Dia das Crianças na sede da TPM, na Rua da Paz, em Maracaípe, e a campanha de doação de brinquedos esportivos.",
+    url: "https://www.folhape.com.br/noticias/ong-em-ipojuca-promove-festa-do-dia-das-criancas/367130/",
+  },
+  {
+    veiculo: "Apple TV · Surfe Social Clube",
+    titulo: "TPM: Todas para o Mar - Maracaípe, PE",
+    data: "2024-09-14",
+    resumo:
+      "Episódio de 28 minutos da série documental Surfe Social Clube, em que Nuala Costa apresenta a TPM.",
+    url: "https://tv.apple.com/br/episode/tpm-todas-para-o-mar---maracaipe-pe/umc.cmc.5va2gnfnotqnuxs6f4kjvlgox?showId=umc.cmc.2sa85o4berhfutat6dcngc04l",
+  },
+  {
+    veiculo: "ViaVerde News",
+    titulo: "ONG promove ecoturismo na baía de Maracaípe",
+    data: "2024-07-16",
+    resumo:
+      "O trabalho de conservação da TPM na baía, com limpeza de praia, rodas de diálogo e oficinas com materiais recicláveis.",
+    url: "https://viaverdenews.com/ong-promove-ecoturismo-na-baia-de-maracaipe/",
   },
   {
     veiculo: "Máquina do Esporte",
@@ -24,6 +49,22 @@ export const IMPRENSA = [
     resumo:
       "Perfil da fundadora e das atividades da TPM: aulas e oficina de pranchas, letramento racial, alfabetização, capoeira, maracatu, teatro e dança.",
     url: "https://www.waves.com.br/noticias/feminino/noticias-feminino/nuala-costa-esperanca-de-maracipe/",
+  },
+  {
+    veiculo: "Primeiros Negros",
+    titulo: "Nuala Costa, referência do surfe negro no Brasil",
+    data: "2023-07-19",
+    resumo:
+      "Perfil de Nuala Costa: os quatro anos de competição, a criação da TPM em 2016 e a falta de patrocínio no surfe feminino.",
+    url: "https://primeirosnegros.com/nuala-costa/",
+  },
+  {
+    veiculo: "Portugueses em Viagem",
+    titulo: "Nuala Costa é fundadora de um projecto de surf no Brasil que tens que conhecer",
+    data: "2023-07-08",
+    resumo:
+      "Um blog de viagens de Portugal conta a volta de Nuala ao Brasil e o trabalho da TPM em Maracaípe.",
+    url: "https://www.portuguesesemviagem.com/blog/nuala-costa-e-fundadora-de-um-projecto-que-tens-que-conhecer-portugueses-em-viagem",
   },
   {
     veiculo: "Terra · Visão do Corre",
@@ -63,6 +104,14 @@ export const IMPRENSA = [
     resumo:
       "A 5ª edição do TPM Surf Festival, na praia de Maracaípe, com campeonato, rodas de conversa, oficinas e música.",
     url: "https://almapreta.com.br/sessao/agenda/no-litoral-de-pe-festival-de-surf-destaca-presenca-feminina-e-negra-no-esporte/",
+  },
+  {
+    veiculo: "Flamboiar",
+    titulo: "A TPM de Nuala Costa: Todas Para o Mar",
+    data: "2020-09-22",
+    resumo:
+      "Entrevista em podcast sobre o coletivo, as aulas de surf para as crianças e a campanha de cestas básicas para as marisqueiras de Maracaípe na pandemia.",
+    url: "https://flamboiar.com.br/a-tpm-de-nuala-costa-todas-para-o-mar/",
   },
   {
     veiculo: "Revista Continente",
