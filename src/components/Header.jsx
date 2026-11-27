@@ -9,11 +9,13 @@ import { secaoVisivel } from "../lib/secoes.js";
 const NAV_PUBLIC = [
   { to: "/", label: "Início", end: true },
   { to: "/sobre", label: "Sobre" },
+  { to: "/galeria", label: "Galeria" },
   { to: "/projetos", label: "Projetos", secao: "projetos" },
   { to: "/noticias", label: "Notícias" },
   { to: "/tpm-na-midia", label: "TPM na Mídia" },
   { to: "/fique-por-dentro", label: "Fique por dentro" },
   { to: "/socios", label: "Sócios", secao: "socios" },
+  { to: "/doar", label: "Colabore" },
   { to: "/contato", label: "Contato" },
 ].filter((it) => !it.secao || secaoVisivel(it.secao));
 

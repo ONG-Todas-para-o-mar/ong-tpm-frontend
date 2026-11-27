@@ -1,6 +1,11 @@
+import { Link } from "react-router-dom";
+import Icon from "../../components/Icon.jsx";
 import { PH } from "../../components/Shared.jsx";
 import SEO from "../../components/SEO.jsx";
-import { FOTO_SOBRE } from "../../data/fotos.js";
+import { FOTO_SOBRE, fotoDe } from "../../data/fotos.js";
+import { PARTICIPE } from "../../data/contato.js";
+
+const voluntariado = PARTICIPE.find((p) => p.id === "voluntariado");
 import { secaoVisivel } from "../../lib/secoes.js";
 
 const PILAR_TRANSPARENCIA = {
@@ -91,6 +96,14 @@ export default function About() {
               </article>
             ))}
           </div>
+          <div className="fotos-tira" style={{ marginTop: 20 }}>
+            {["275", "389", "287"].map(fotoDe).map((f) => (
+              <img key={f.id} src={f.src} alt={f.legenda} loading="lazy" />
+            ))}
+          </div>
+          <Link to="/galeria" className="btn btn-ghost" style={{ marginTop: 16 }}>
+            Ver a galeria de fotos <Icon name="arrow" size={14} />
+          </Link>
         </div>
       </section>
 
@@ -153,6 +166,26 @@ export default function About() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="faixa-convite" style={{ marginTop: 72 }}>
+            <div>
+              <h2 className="display" style={{ fontSize: "clamp(24px, 2.6vw, 36px)", margin: "0 0 8px" }}>
+                Quer ser voluntária(o)?
+              </h2>
+              <p style={{ margin: 0, maxWidth: 520, lineHeight: 1.55 }}>
+                A TPM recebe voluntárias e voluntários. Preencha o formulário e conte como você
+                pode ajudar.
+              </p>
+            </div>
+            <a
+              href={voluntariado.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="btn btn-claro"
+            >
+              <Icon name="heart" size={15} /> {voluntariado.acao}
+            </a>
           </div>
         </div>
       </section>

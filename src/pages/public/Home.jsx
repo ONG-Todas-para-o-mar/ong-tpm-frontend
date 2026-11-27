@@ -1,26 +1,28 @@
 import { Link, useNavigate } from "react-router-dom";
 import Icon from "../../components/Icon.jsx";
 import SEO from "../../components/SEO.jsx";
-import { PH, WaveLine, StatBlock, LoadingState } from "../../components/Shared.jsx";
-import { imagemDe, REGIAO_PADRAO } from "../../data/fotos.js";
-import { NUM, dataBR } from "../../lib/format.js";
+import { PH, LoadingState } from "../../components/Shared.jsx";
+import GradeDeFotos from "../../components/Fotos.jsx";
+import PixBox from "../../components/PixBox.jsx";
+import { imagemDe, fotoDe, REGIAO_PADRAO } from "../../data/fotos.js";
+import { dataBR } from "../../lib/format.js";
 import { secaoVisivel } from "../../lib/secoes.js";
 import { CONTATO, PARTICIPE } from "../../data/contato.js";
-import { IMPRENSA } from "../../data/imprensa.js";
-import {
-  useDashboardPublico,
-  useMetas,
-  useNoticias,
-  useVideos,
-} from "../../hooks/useQueries.js";
+import { useMetas, useNoticias, useVideos } from "../../hooks/useQueries.js";
 import { useTheme } from "../../hooks/useTheme.jsx";
 
 const externo = { target: "_blank", rel: "noreferrer noopener" };
 
+const voluntariado = PARTICIPE.find((p) => p.id === "voluntariado");
+
+// Foto que ilustra cada forma de participar.
+const FOTO_PARTICIPE = { inscricao: "287", voluntariado: "387" };
+
+const MOSAICO = ["270", "269", "278", "284", "275"].map(fotoDe);
+
 export default function Home() {
   const navigate = useNavigate();
   const { variant } = useTheme();
-  const { data: stats, isLoading: carregandoStats } = useDashboardPublico();
   const { data: metas, isLoading: carregandoMetas } = useMetas({ ativa: true });
   const { data: noticias } = useNoticias({ publicada: true });
   const { data: videos } = useVideos();
@@ -28,184 +30,170 @@ export default function Home() {
   const destaques = (metas || []).slice(0, 3);
   const ultimas = (noticias || []).slice(0, 3);
   const naMidia = (videos || []).slice(0, 3);
-  const comDoacao = secaoVisivel("doacao");
 
-  const numeros = [
-    {
-      v: carregandoStats ? "…" : NUM(stats?.campanhas_ativas || 0),
-      l: "Projetos ativos",
-      s: "Em andamento no Litoral Sul",
-      secao: "projetos",
-    },
-    {
-      v: "2016",
-      l: "Atuando desde",
-      s: "Na Baía de Maracaípe",
-    },
-    {
-      v: carregandoStats ? "…" : NUM(stats?.socios || 0),
-      l: "Sócios",
-      s: "Rede de apoio permanente",
-      secao: "socios",
-    },
-    // Números publicados pela imprensa (Terra 2023, Folha de Pernambuco out/2024).
-    {
-      v: "80+",
-      l: "Crianças e adolescentes",
-      s: "De 7 a 17 anos, em 2024",
-    },
-    {
-      v: "120",
-      l: "Mulheres",
-      s: "Atendidas pela TPM em 2024",
-    },
-    {
-      v: NUM((videos || []).length + IMPRENSA.length),
-      l: "Aparições na mídia",
-      s: "Reportagens, vídeos e entrevistas",
-    },
-  ].filter((n) => !n.secao || secaoVisivel(n.secao));
 
   return (
     <div data-screen-label="Public — Home" className="fade-up">
       <SEO title="Início" />
 
-      <section style={{ padding: "64px 0 32px", borderBottom: "1px solid var(--line)" }}>
-        <div className="wrap">
-          <div className="split" style={{ gap: 64, alignItems: "end" }}>
-            <div>
-              <div className="row gap-8" style={{ marginBottom: 28 }}>
-                <WaveLine />
-              </div>
-              <h1
-                className="display"
-                style={{ fontSize: "clamp(40px, 5.8vw, 86px)", margin: "0 0 28px" }}
-              >
-                Surf como ferramenta,
-                <br />
-                <em
-                  style={{
-                    color: "var(--red)",
-                    fontStyle: variant === "editorial" ? "italic" : "normal",
-                  }}
-                >
-                  justiça social como destino.
-                </em>
-              </h1>
-              <p
-                style={{
-                  fontSize: 18,
-                  lineHeight: 1.55,
-                  color: "var(--ink-2)",
-                  maxWidth: 560,
-                  margin: 0,
-                }}
-              >
-                A TPM <strong style={{ color: "var(--ink)" }}>(Todas Para o Mar)</strong> é uma
-                organização feminista e antirracista que empodera mulheres negras e seus filhos no
-                Litoral Sul de Pernambuco através da democratização do surf e de práticas
-                socioeducativas.
-              </p>
-              <div className="row gap-12" style={{ marginTop: 36, flexWrap: "wrap" }}>
-                {comDoacao ? (
-                  <button className="btn btn-primary btn-lg" onClick={() => navigate("/doar")}>
-                    <Icon name="heart" size={16} /> Fazer uma doação
-                  </button>
-                ) : (
-                  <button className="btn btn-primary btn-lg" onClick={() => navigate("/contato")}>
-                    <Icon name="wave" size={16} /> Participe
-                  </button>
-                )}
-                <button className="btn btn-secondary btn-lg" onClick={() => navigate("/sobre")}>
-                  Conheça a TPM
-                </button>
-              </div>
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 1,
-                background: "var(--line)",
-                border: "1px solid var(--line)",
-                borderRadius: "var(--r-card)",
-                overflow: "hidden",
-              }}
-            >
-              {numeros.map((s) => (
-                <div key={s.l} style={{ background: "var(--bg-1)", padding: "26px 22px" }}>
-                  <StatBlock value={s.v} label={s.l} sub={s.s} />
-                </div>
-              ))}
-            </div>
+      <section className="capa">
+        <img src={fotoDe("281").src} alt={fotoDe("281").legenda} />
+        <div className="wrap capa-texto">
+          <span className="eyebrow">Baía de Maracaípe · Ipojuca, PE · desde 2016</span>
+          <h1 className="display" style={{ fontSize: "clamp(38px, 5.6vw, 80px)", margin: "18px 0 22px" }}>
+            Surf como ferramenta,{" "}
+            <em style={{ fontStyle: variant === "editorial" ? "italic" : "normal" }}>
+              justiça social como destino.
+            </em>
+          </h1>
+          <p style={{ fontSize: 18, lineHeight: 1.55, maxWidth: 600, margin: 0 }}>
+            A TPM (Todas Para o Mar) é uma organização feminista e antirracista que leva mulheres
+            negras e seus filhos para o mar, com surf, educação e cultura, no Litoral Sul de
+            Pernambuco.
+          </p>
+          <div className="row gap-12" style={{ marginTop: 32, flexWrap: "wrap" }}>
+            <a href={voluntariado.url} {...externo} className="btn btn-primary btn-lg">
+              <Icon name="heart" size={16} /> {voluntariado.acao}
+            </a>
+            <button className="btn btn-contorno-claro btn-lg" onClick={() => navigate("/sobre")}>
+              Conheça a TPM
+            </button>
           </div>
         </div>
       </section>
 
-      <section style={{ padding: "56px 0", borderBottom: "1px solid var(--line)" }}>
-        <div className="wrap">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "200px 1fr",
-              gap: 64,
-              alignItems: "start",
-            }}
-          >
-            <span className="eyebrow">Missão</span>
+      <section style={{ padding: "80px 0" }}>
+        <div className="wrap missao">
+          <div>
+            <span className="eyebrow">Nossa missão</span>
             <p
               className="display"
               style={{
-                fontSize: "clamp(22px, 2.4vw, 36px)",
-                margin: 0,
+                fontSize: "clamp(22px, 2.4vw, 34px)",
+                margin: "16px 0 20px",
                 color: "var(--ink)",
                 lineHeight: 1.25,
               }}
             >
-              Transformar a realidade social de mulheres negras e seus filhos por meio da
-              democratização do surf e de práticas socioeducativas e culturais
-              {comDoacao ? (
-                <>
-                  {" "}
-                  — garantindo que <span style={{ color: "var(--red)" }}>cada real doado</span> seja
-                  rastreável até o projeto que financia.
-                </>
-              ) : (
-                <>
-                  {" "}
-                  no <span style={{ color: "var(--red)" }}>litoral sul de Pernambuco</span>.
-                </>
-              )}
+              Transformar a realidade de mulheres negras e seus filhos por meio da democratização
+              do surf e de práticas socioeducativas e culturais no{" "}
+              <span style={{ color: "var(--red)" }}>litoral sul de Pernambuco</span>.
             </p>
+            <p style={{ fontSize: 16, color: "var(--ink-2)", lineHeight: 1.65, margin: "0 0 26px", maxWidth: 520 }}>
+              A TPM atua desde 2016 na Baía de Maracaípe. Em 2024, atendeu mais de 80 crianças
+              e adolescentes e 120 mulheres da comunidade. As crianças e os adolescentes têm
+              aula de surf gratuita aos sábados, além de reforço escolar, capoeira, maracatu e
+              cineclube.
+            </p>
+            <button className="btn btn-secondary" onClick={() => navigate("/sobre")}>
+              Nossa história <Icon name="arrow" size={14} />
+            </button>
+          </div>
+          <div className="missao-fotos">
+            <img src={fotoDe("285").src} alt={fotoDe("285").legenda} loading="lazy" />
+            <img src={fotoDe("389").src} alt={fotoDe("389").legenda} loading="lazy" />
           </div>
         </div>
       </section>
 
-      <section style={{ padding: "72px 0", borderBottom: "1px solid var(--line)" }}>
+      <section
+        style={{
+          padding: "72px 0",
+          background: "var(--bg-1)",
+          borderTop: "1px solid var(--line)",
+          borderBottom: "1px solid var(--line)",
+        }}
+      >
         <div className="wrap">
           <span className="eyebrow">Participe</span>
           <h2 className="display" style={{ fontSize: "clamp(26px, 3vw, 44px)", margin: "10px 0 32px" }}>
             Vem pro mar com a gente.
           </h2>
           <div className="g3">
-            {PARTICIPE.map((p) => (
-              <article key={p.id} className="card" style={{ padding: 28, display: "flex", flexDirection: "column" }}>
-                <div style={{ color: "var(--red)", marginBottom: 14 }}>
-                  <Icon name={p.icone} size={22} />
-                </div>
+            {PARTICIPE.map((p) => {
+              const foto = fotoDe(FOTO_PARTICIPE[p.id]);
+              return (
+                <article key={p.id} className="card cartao-foto">
+                  {foto && <img src={foto.src} alt={foto.legenda} loading="lazy" />}
+                  <div>
+                    <h3 className="display" style={{ fontSize: 22, margin: "0 0 8px" }}>
+                      {p.titulo}
+                    </h3>
+                    <p style={{ color: "var(--ink-3)", fontSize: 14, margin: "0 0 22px", lineHeight: 1.55, flex: 1 }}>
+                      {p.texto}
+                    </p>
+                    <a href={p.url} {...externo} className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
+                      {p.acao} <Icon name="arrow" size={14} />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+            <article className="card cartao-foto">
+              <img src={fotoDe("280").src} alt={fotoDe("280").legenda} loading="lazy" />
+              <div>
                 <h3 className="display" style={{ fontSize: 22, margin: "0 0 8px" }}>
-                  {p.titulo}
+                  Parcerias
                 </h3>
                 <p style={{ color: "var(--ink-3)", fontSize: 14, margin: "0 0 22px", lineHeight: 1.55, flex: 1 }}>
-                  {p.texto}
+                  Empresas, escolas e coletivos que queiram apoiar ou propor um projeto com a TPM.
                 </p>
-                <a href={p.url} {...externo} className="btn btn-secondary" style={{ alignSelf: "flex-start" }}>
-                  {p.acao} <Icon name="arrow" size={14} />
-                </a>
-              </article>
-            ))}
+                <button
+                  className="btn btn-secondary"
+                  style={{ alignSelf: "flex-start" }}
+                  onClick={() => navigate("/contato")}
+                >
+                  Falar com a TPM <Icon name="arrow" size={14} />
+                </button>
+              </div>
+            </article>
           </div>
+        </div>
+      </section>
+
+      <section style={{ padding: "80px 0" }}>
+        <div className="wrap">
+          <div
+            className="row"
+            style={{ justifyContent: "space-between", alignItems: "end", marginBottom: 28, flexWrap: "wrap", gap: 16 }}
+          >
+            <div>
+              <span className="eyebrow">Galeria</span>
+              <h2 className="display" style={{ fontSize: "clamp(26px, 3vw, 44px)", margin: "10px 0 0" }}>
+                Fotos das atividades
+              </h2>
+            </div>
+            <button className="btn btn-ghost" onClick={() => navigate("/galeria")}>
+              Ver todas as fotos <Icon name="arrow" size={15} />
+            </button>
+          </div>
+          <GradeDeFotos fotos={MOSAICO} variante="mosaico" />
+        </div>
+      </section>
+
+      <section
+        style={{
+          padding: "72px 0",
+          background: "var(--bg-1)",
+          borderTop: "1px solid var(--line)",
+          borderBottom: "1px solid var(--line)",
+        }}
+      >
+        <div className="wrap colabore">
+          <div>
+            <span className="eyebrow">Colabore</span>
+            <h2 className="display" style={{ fontSize: "clamp(26px, 3vw, 44px)", margin: "10px 0 14px" }}>
+              Doe por PIX
+            </h2>
+            <p style={{ color: "var(--ink-2)", fontSize: 16, margin: "0 0 22px", maxWidth: 480, lineHeight: 1.6 }}>
+              A TPM é uma associação sem fins lucrativos. As doações ajudam a manter as aulas e
+              as atividades com as crianças, os adolescentes e as mulheres da comunidade.
+            </p>
+            <button className="btn btn-ghost" onClick={() => navigate("/doar")}>
+              Outras formas de ajudar <Icon name="arrow" size={14} />
+            </button>
+          </div>
+          <PixBox />
         </div>
       </section>
 

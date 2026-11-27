@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import Icon from "../../components/Icon.jsx";
 import SEO from "../../components/SEO.jsx";
-import { Notice, Spinner } from "../../components/Shared.jsx";
+import { Notice, PH, Spinner } from "../../components/Shared.jsx";
+import PixBox from "../../components/PixBox.jsx";
+import { CONTATO, PARTICIPE } from "../../data/contato.js";
+import { fotoDe } from "../../data/fotos.js";
+import { secaoVisivel } from "../../lib/secoes.js";
 import { BRL, dataHoraBR } from "../../lib/format.js";
 import { mensagemDeErro } from "../../lib/api.js";
 import { useAuth } from "../../hooks/useAuth.jsx";
@@ -16,9 +20,80 @@ const METODOS = [
   { id: "boleto", icon: "barcode", label: "Boleto", sub: "Compensa em 1–3 dias" },
 ];
 
-const EMAIL_DOACOES = "hello@tpmar.org";
+const EMAIL_DOACOES = CONTATO.email;
+// Endereço do app do doador (Flutter). Em branco, o link não aparece.
+const APP_DOADOR_URL = import.meta.env.VITE_APP_DOADOR_URL || "";
+const externo = { target: "_blank", rel: "noreferrer noopener" };
+const voluntariado = PARTICIPE.find((p) => p.id === "voluntariado");
 
 export default function Donate() {
+  return (
+    <div data-screen-label="Public — Colabore" className="fade-up">
+      <SEO
+        title="Colabore"
+        description="Colabore com a TPM – Todas Para o Mar por PIX: chave CNPJ 47.303.293/0001-40."
+      />
+      <section style={{ padding: "64px 0 40px" }}>
+        <div className="wrap">
+          <span className="eyebrow">Colabore</span>
+          <h1 className="display" style={{ fontSize: "clamp(34px, 5vw, 68px)", margin: "18px 0 16px", maxWidth: 860 }}>
+            Colabore com a TPM
+          </h1>
+          <p style={{ fontSize: 17, color: "var(--ink-2)", maxWidth: 640, margin: 0, lineHeight: 1.6 }}>
+            A TPM é uma associação sem fins lucrativos. As doações ajudam a manter as aulas de
+            surf e as atividades com as crianças, os adolescentes e as mulheres da comunidade.
+          </p>
+        </div>
+      </section>
+
+      <section style={{ padding: "0 0 72px" }}>
+        <div className="wrap split">
+          <div>
+            <PixBox detalhado />
+            <p className="helper" style={{ marginTop: 14, lineHeight: 1.6 }}>
+              Antes de confirmar, confira no app do banco se o recebedor é a{" "}
+              <strong>Associação de Mulheres TPM – Todas Para o Mar</strong>, CNPJ{" "}
+              {CONTATO.cnpj}. Se quiser um recibo, envie o comprovante para{" "}
+              <a href={`mailto:${CONTATO.email}`} style={{ color: "var(--red)" }}>
+                {CONTATO.email}
+              </a>
+              .
+            </p>
+          </div>
+
+          <aside className="col" style={{ gap: 16 }}>
+            <PH label={fotoDe("270").legenda} src={fotoDe("270").src} ratio="3/2" />
+            <div className="card" style={{ padding: 24 }}>
+              <span className="eyebrow">Outras formas de ajudar</span>
+              <div className="col" style={{ gap: 14, marginTop: 14, fontSize: 14 }}>
+                <a href={voluntariado.url} {...externo} className="row gap-8">
+                  <Icon name="heart" size={15} /> <strong>Seja voluntária(o)</strong>
+                </a>
+                <Link to="/contato" className="row gap-8">
+                  <Icon name="users" size={15} /> <strong>Proponha uma parceria</strong>
+                </Link>
+                <a href={CONTATO.whatsapp.url} {...externo} className="row gap-8">
+                  <Icon name="wave" size={15} /> <strong>Fale com a gente no WhatsApp</strong>
+                </a>
+                {APP_DOADOR_URL && (
+                  <a href={APP_DOADOR_URL} {...externo} className="row gap-8">
+                    <Icon name="user" size={15} /> <strong>Cadastre-se no app do doador</strong>
+                  </a>
+                )}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {secaoVisivel("doacao") && <RegistroDeDoacao />}
+    </div>
+  );
+}
+
+// Registro de intenção de doação com conta no site (selos de sócio e ranking).
+// Só aparece quando a seção "doacao" está ligada (ver src/lib/secoes.js).
+function RegistroDeDoacao() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { isAuthed } = useAuth();
@@ -110,9 +185,9 @@ export default function Donate() {
 
               <div style={{ marginTop: 28 }}>
                 <Notice tone="info">
-                  A plataforma ainda não processa o pagamento online — o gateway está em definição
-                  pela ONG. A equipe entra em contato pelo e-mail da sua conta com as instruções de
-                  pagamento e confirma a doação no painel assim que o valor entrar. Dúvidas:{" "}
+                  O pagamento é feito por PIX, com a chave CNPJ {CONTATO.cnpj} (QR Code no topo
+                  desta página). A equipe confirma a doação no painel assim que o valor entrar.
+                  Dúvidas:{" "}
                   <strong>{EMAIL_DOACOES}</strong>.
                 </Notice>
               </div>
@@ -139,21 +214,17 @@ export default function Donate() {
   }
 
   return (
-    <div data-screen-label="Public — Doar" className="fade-up">
-      <SEO
-        title="Doar"
-        description="Registre sua doação com destino e prazo claros. PIX, transferência ou boleto."
-      />
-      <section style={{ padding: "64px 0 32px", borderBottom: "1px solid var(--line)" }}>
+    <div>
+      <section style={{ padding: "56px 0 0", borderTop: "1px solid var(--line)" }}>
         <div className="wrap">
-          <span className="eyebrow">Como doar</span>
-          <h1 className="display" style={{ fontSize: "clamp(34px, 5vw, 72px)", margin: "18px 0 0" }}>
-            Sua doação tem destino e prazo.
-          </h1>
+          <span className="eyebrow">Registre sua doação</span>
+          <h2 className="display" style={{ fontSize: "clamp(26px, 3vw, 44px)", margin: "10px 0 0" }}>
+            Quer acompanhar sua doação pelo site?
+          </h2>
         </div>
       </section>
 
-      <section style={{ padding: "48px 0 96px" }}>
+      <section style={{ padding: "32px 0 96px" }}>
         <div className="wrap split">
           <div className="card" style={{ padding: 36 }}>
             <span className="eyebrow">1. Frequência</span>
@@ -351,8 +422,8 @@ export default function Donate() {
                 <div>
                   <strong style={{ fontSize: 14 }}>Pagamento fora da plataforma</strong>
                   <div style={{ fontSize: 12, color: "var(--ink-3)", marginTop: 2, lineHeight: 1.5 }}>
-                    O gateway de pagamento ainda está em definição pela ONG. Por enquanto nenhum dado
-                    financeiro é coletado aqui — a equipe combina o pagamento por e-mail.
+                    Nenhum dado financeiro é coletado aqui: o valor vai direto para a conta da ONG
+                    pelo PIX no topo desta página.
                   </div>
                 </div>
               </div>

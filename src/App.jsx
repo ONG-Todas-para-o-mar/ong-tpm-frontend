@@ -10,6 +10,7 @@ import ProjectDetail from "./pages/public/ProjectDetail.jsx";
 import Blog from "./pages/public/Blog.jsx";
 import Media from "./pages/public/Media.jsx";
 import Feed from "./pages/public/Feed.jsx";
+import Gallery from "./pages/public/Gallery.jsx";
 import PostDetail from "./pages/public/PostDetail.jsx";
 import Donate from "./pages/public/Donate.jsx";
 import Contact from "./pages/public/Contact.jsx";
@@ -75,6 +76,7 @@ export default function App() {
         <Route path="noticias/:slug" element={<PostDetail />} />
         <Route path="tpm-na-midia" element={<Media />} />
         <Route path="fique-por-dentro" element={<Feed />} />
+        <Route path="galeria" element={<Gallery />} />
         <Route path="socios" element={<Socios />} />
         <Route path="doar" element={<Donate />} />
         <Route path="contato" element={<Contact />} />

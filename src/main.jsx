@@ -8,6 +8,7 @@ import ErrorBoundary from "./components/ErrorBoundary.jsx";
 import { AuthProvider } from "./hooks/useAuth.jsx";
 import { ThemeProvider } from "./hooks/useTheme.jsx";
 import "./styles/theme.css";
+import "./styles/fotos.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -37,12 +37,4 @@ export const PARTICIPE = [
     url: "https://forms.gle/dmJCNtF71eJ3zHBV8",
     icone: "heart",
   },
-  {
-    id: "aulas",
-    titulo: "Aulas de surf",
-    texto: "Quer fazer aula de surf na Baía de Maracaípe? Fale com a gente pelo WhatsApp.",
-    acao: "Chamar no WhatsApp",
-    url: "https://wa.me/558195486539",
-    icone: "wave",
-  },
 ];

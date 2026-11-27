@@ -33,8 +33,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4>Plataforma</h4>
+            <h4>A TPM</h4>
             <Link to="/sobre">Sobre a ONG</Link>
+            <Link to="/galeria">Galeria de fotos</Link>
             {secaoVisivel("projetos") && <Link to="/projetos">Projetos</Link>}
             <Link to="/noticias">Notícias</Link>
             <Link to="/tpm-na-midia">TPM na Mídia</Link>
@@ -51,12 +52,8 @@ export default function Footer() {
               </a>
             ))}
             <Link to="/contato">Parcerias</Link>
-            {secaoVisivel("doacao") && (
-              <>
-                <Link to="/doar">Como doar</Link>
-                <Link to="/cadastro">Criar conta</Link>
-              </>
-            )}
+            <Link to="/doar">Colabore via PIX</Link>
+            {secaoVisivel("doacao") && <Link to="/cadastro">Criar conta</Link>}
           </div>
 
           {secaoVisivel("transparencia") && (

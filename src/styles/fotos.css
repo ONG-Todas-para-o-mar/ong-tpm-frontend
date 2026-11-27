@@ -1,0 +1,148 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Fotos: capa da home, mosaico, galeria e foto ampliada
+   ───────────────────────────────────────────────────────────────────────── */
+
+.capa {
+  position: relative;
+  min-height: min(82vh, 760px);
+  display: flex; align-items: flex-end;
+  color: white;
+  overflow: hidden;
+  background: #1b1512;
+}
+.capa > img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 45%;
+}
+.capa::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(18, 10, 8, .88) 0%, rgba(18, 10, 8, .55) 38%, rgba(18, 10, 8, .08) 72%);
+}
+.capa-texto { position: relative; z-index: 1; width: 100%; padding-top: 160px; padding-bottom: 56px; }
+.capa-texto h1 { color: white; max-width: 900px; text-wrap: balance; }
+.capa-texto p { color: rgba(255, 255, 255, .88); }
+.capa-texto .eyebrow { color: rgba(255, 255, 255, .8); }
+
+.btn-claro { background: white; color: #1b1512; border-color: white; }
+.btn-claro:hover { background: rgba(255, 255, 255, .88); }
+.btn-contorno-claro { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, .6); }
+.btn-contorno-claro:hover { background: rgba(255, 255, 255, .12); border-color: white; }
+
+.missao { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.missao-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+.missao-fotos img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  border-radius: var(--r-card); aspect-ratio: 4 / 5;
+}
+
+.cartao-foto { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.cartao-foto > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.cartao-foto > div { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+
+.foto-item {
+  display: block; padding: 0; border: 0; background: var(--bg-2);
+  border-radius: var(--r-card); overflow: hidden; cursor: zoom-in;
+}
+.foto-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s ease;
+}
+.foto-item:hover img { transform: scale(1.04); }
+
+.fotos-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fotos-grade .foto-item { aspect-ratio: 3 / 2; }
+
+.fotos-mosaico {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(150px, 17vw, 230px); gap: 12px;
+}
+.fotos-mosaico .foto-item:first-child { grid-column: span 2; grid-row: span 2; }
+
+.fotos-tira { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fotos-tira img {
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+  border-radius: var(--r-card);
+}
+
+.foto-ampliada {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(12, 8, 7, .93);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px 72px;
+}
+.foto-ampliada figure { margin: 0; max-width: 1200px; width: 100%; }
+.foto-ampliada img {
+  width: 100%; max-height: calc(100vh - 130px); object-fit: contain; display: block;
+  border-radius: var(--r-sm);
+}
+.foto-ampliada figcaption {
+  display: flex; justify-content: space-between; gap: 16px;
+  color: rgba(255, 255, 255, .86); font-size: 14px; margin-top: 12px;
+}
+.foto-ampliada figcaption span { color: rgba(255, 255, 255, .55); font-size: 12px; white-space: nowrap; }
+.foto-ampliada-btn {
+  position: absolute; width: 44px; height: 44px; border-radius: 999px;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .12); color: white; border: 0; cursor: pointer;
+}
+.foto-ampliada-btn:hover { background: rgba(255, 255, 255, .24); }
+.foto-ampliada-btn.fechar { top: 18px; right: 18px; }
+.foto-ampliada-btn.anterior { left: 16px; top: 50%; transform: translateY(-50%); }
+.foto-ampliada-btn.proxima { right: 16px; top: 50%; transform: translateY(-50%); }
+
+.faixa-convite {
+  background: var(--red); color: white;
+  border-radius: var(--r-card);
+  padding: 40px 44px;
+  display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.faixa-convite p { color: rgba(255, 255, 255, .9); }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   PIX
+   ───────────────────────────────────────────────────────────────────────── */
+
+.colabore { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+.pix-box {
+  display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
+  background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: 28px;
+}
+.pix-qr { text-align: center; }
+.pix-qr img {
+  display: block; width: 220px; height: 220px;
+  background: white; border-radius: var(--r-md); border: 1px solid var(--line);
+}
+.pix-qr span { display: block; font-size: 12px; color: var(--ink-3); margin-top: 10px; max-width: 220px; }
+.pix-chave {
+  font-family: var(--f-mono); font-variant-numeric: tabular-nums;
+  font-size: clamp(20px, 2vw, 26px); font-weight: 600; color: var(--ink);
+  margin-top: 8px; word-break: break-word;
+}
+.pix-titular { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+.pix-aviso { display: block; min-height: 18px; margin-top: 10px; font-size: 12px; color: var(--ink-3); }
+.pix-conta {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px;
+  margin: 14px 0 0; padding-top: 18px; border-top: 1px solid var(--line);
+}
+.pix-conta dt { font-size: 12px; color: var(--ink-3); }
+.pix-conta dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 960px) {
+  .capa { min-height: 78vh; }
+  .capa-texto { padding-top: 120px; padding-bottom: 36px; }
+  .missao, .colabore { grid-template-columns: 1fr; gap: 32px; }
+  .fotos-grade { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fotos-mosaico { grid-template-columns: 1fr 1fr; grid-auto-rows: 38vw; gap: 8px; }
+  .foto-ampliada { padding: 64px 12px 24px; }
+  .foto-ampliada-btn.anterior, .foto-ampliada-btn.proxima { top: auto; bottom: 14px; transform: none; }
+  .faixa-convite { padding: 28px 24px; }
+}
+
+@media (max-width: 640px) {
+  .pix-box { grid-template-columns: 1fr; justify-items: center; padding: 22px 18px; }
+  .pix-dados { width: 100%; }
+  .fotos-tira { grid-template-columns: 1fr; }
+}
